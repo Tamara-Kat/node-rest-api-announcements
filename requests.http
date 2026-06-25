@@ -1,0 +1,61 @@
+### 1. GET /announcements без параметрів
+GET http://localhost:3000/announcements
+
+### 2. GET /announcements з параметром search
+GET http://localhost:3000/announcements?search=ноутбук
+
+### 3. GET /announcements з параметрами sort та page
+GET http://localhost:3000/announcements?sort=oldest&page=2
+
+### 4. GET /announcements/:id з id який існує
+GET http://localhost:3000/announcements/1
+
+### 5. GET /announcements/:id з ID якого не існує в базі даних
+GET http://localhost:3000/announcements/99999
+
+### 6. POST /announcements з валідними даними
+POST http://localhost:3000/announcements
+Content-Type: application/json
+
+{
+  "title": "Продам крутий монітор",
+  "description": "27 дюймів, IPS матриця, 144Hz, чудовий стан.",
+  "price": 7500,
+  "category": "sale",
+  "contactInfo": "monitor-seller@email.com"
+}
+
+### 7. POST /announcements з невалідними даними
+POST http://localhost:3000/announcements
+Content-Type: application/json
+
+{
+  "title": "Хлам",
+  "description": "Короткий",
+  "price": -50,
+  "category": "invalid",
+  "contactInfo": "123"
+}
+
+### 8. PATCH /announcements/:id з частковими даними
+PATCH http://localhost:3000/announcements/1
+Content-Type: application/json
+
+{
+  "price": 7200,
+  "description": "Нова ціна! Відмінний стан."
+}
+
+### 9. PATCH /announcements/:id з ID якого не існує
+PATCH http://localhost:3000/announcements/99999
+Content-Type: application/json
+
+{
+  "title": "Спроба оновити фантом"
+}
+
+### 10. DELETE /announcements/:id
+DELETE http://localhost:3000/announcements/1
+
+### 11. DELETE /announcements/:id з ID якого не існує
+DELETE http://localhost:3000/announcements/99999
